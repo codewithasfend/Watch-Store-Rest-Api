@@ -26,9 +26,9 @@ namespace WatchStoreApi.Controllers
         {
             var query = dbContext.Products.AsQueryable();
 
-            if (!string.IsNullOrEmpty(search))  
+            if (!string.IsNullOrEmpty(search))
             {
-                query.Where(p => p.Name.ToLower().Contains(search.ToLower()) || p.Description.ToLower().Contains(search.ToLower()));
+                query = query.Where(p => p.Name.ToLower().Contains(search.ToLower()) || p.Description.ToLower().Contains(search.ToLower()));
             }
 
 
